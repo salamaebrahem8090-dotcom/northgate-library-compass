@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CatalogRouteImport } from './routes/catalog'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MyBorrowsRouteImport } from './routes/my-borrows'
+import { Route as MyFinesRouteImport } from './routes/my-fines'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as BooksBookIdRouteImport } from './routes/books.$bookId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogRoute = CatalogRouteImport.update({
+  id: '/catalog',
+  path: '/catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyBorrowsRoute = MyBorrowsRouteImport.update({
+  id: '/my-borrows',
+  path: '/my-borrows',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyFinesRoute = MyFinesRouteImport.update({
+  id: '/my-fines',
+  path: '/my-fines',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksBookIdRoute = BooksBookIdRouteImport.update({
+  id: '/books/$bookId',
+  path: '/books/$bookId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/catalog': typeof CatalogRoute
+  '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
+  '/my-borrows': typeof MyBorrowsRoute
+  '/my-fines': typeof MyFinesRoute
+  '/register': typeof RegisterRoute
+  '/books/$bookId': typeof BooksBookIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/catalog': typeof CatalogRoute
+  '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
+  '/my-borrows': typeof MyBorrowsRoute
+  '/my-fines': typeof MyFinesRoute
+  '/register': typeof RegisterRoute
+  '/books/$bookId': typeof BooksBookIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/catalog': typeof CatalogRoute
+  '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
+  '/my-borrows': typeof MyBorrowsRoute
+  '/my-fines': typeof MyFinesRoute
+  '/register': typeof RegisterRoute
+  '/books/$bookId': typeof BooksBookIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/catalog'
+    | '/dashboard'
+    | '/login'
+    | '/my-borrows'
+    | '/my-fines'
+    | '/register'
+    | '/books/$bookId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/catalog'
+    | '/dashboard'
+    | '/login'
+    | '/my-borrows'
+    | '/my-fines'
+    | '/register'
+    | '/books/$bookId'
+  id:
+    | '__root__'
+    | '/'
+    | '/catalog'
+    | '/dashboard'
+    | '/login'
+    | '/my-borrows'
+    | '/my-fines'
+    | '/register'
+    | '/books/$bookId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CatalogRoute: typeof CatalogRoute
+  DashboardRoute: typeof DashboardRoute
+  LoginRoute: typeof LoginRoute
+  MyBorrowsRoute: typeof MyBorrowsRoute
+  MyFinesRoute: typeof MyFinesRoute
+  RegisterRoute: typeof RegisterRoute
+  BooksBookIdRoute: typeof BooksBookIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalog': {
+      id: '/catalog'
+      path: '/catalog'
+      fullPath: '/catalog'
+      preLoaderRoute: typeof CatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-borrows': {
+      id: '/my-borrows'
+      path: '/my-borrows'
+      fullPath: '/my-borrows'
+      preLoaderRoute: typeof MyBorrowsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-fines': {
+      id: '/my-fines'
+      path: '/my-fines'
+      fullPath: '/my-fines'
+      preLoaderRoute: typeof MyFinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books/$bookId': {
+      id: '/books/$bookId'
+      path: '/books/$bookId'
+      fullPath: '/books/$bookId'
+      preLoaderRoute: typeof BooksBookIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CatalogRoute: CatalogRoute,
+  DashboardRoute: DashboardRoute,
+  LoginRoute: LoginRoute,
+  MyBorrowsRoute: MyBorrowsRoute,
+  MyFinesRoute: MyFinesRoute,
+  RegisterRoute: RegisterRoute,
+  BooksBookIdRoute: BooksBookIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

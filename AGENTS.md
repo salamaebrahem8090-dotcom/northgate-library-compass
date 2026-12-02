@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All mock data lives in `src/data/mock-data.ts` (`createMockData`), nowhere else. Why: the real API replaces that one file later.
+- Library rules (issue, return, renew, reserve, fines, admin) are pure functions in `src/lib/library-logic.ts` returning `Result` (new data + message, or a refusal reason); pages call them through `run`/`useAction` from `src/lib/library-store.tsx`. Why: rules stay testable (`src/test/library-logic.test.ts`) and map 1:1 to future API calls.
+- Build mock data and read the clock inside functions/initializers, never at module scope. Why: module-scope clock reads are wrong on the server runtime.
+- Dates are UTC `YYYY-MM-DD` strings handled with `src/lib/dates.ts`. Why: server and browser must render the same day.
+- Refusals and confirmations are shown inline with `ResultNotice`, not toasts. Why: every refused action must show a lasting, clear reason.
+- Role access is enforced per page with `RoleGate` (client-side mock auth, no real security).

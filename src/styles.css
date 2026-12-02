@@ -30,6 +30,18 @@
  */
 
 @theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --shadow-card: 0 1px 2px oklch(0.285 0.006 91.6 / 6%), 0 6px 16px -8px oklch(0.285 0.006 91.6 / 14%);
+  --color-gold: var(--gold);
+  --color-brown: var(--brown);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-cover-foreground: var(--cover-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,39 +85,59 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --radius: 0.375rem;
+  --background: oklch(0.974 0.011 84.6);
+  --foreground: oklch(0.285 0.006 91.6);
+  --card: oklch(0.994 0.007 88.6);
+  --card-foreground: oklch(0.285 0.006 91.6);
+  --popover: oklch(0.994 0.007 88.6);
+  --popover-foreground: oklch(0.285 0.006 91.6);
+  --primary: oklch(0.382 0.061 163.9);
+  --primary-foreground: oklch(0.974 0.011 84.6);
+  --secondary: oklch(0.938 0.021 85.9);
+  --secondary-foreground: oklch(0.285 0.006 91.6);
+  --muted: oklch(0.938 0.021 85.9);
+  --muted-foreground: oklch(0.512 0.017 84.6);
+  --accent: oklch(0.938 0.021 85.9);
+  --accent-foreground: oklch(0.285 0.006 91.6);
+  --destructive: oklch(0.495 0.142 30.8);
+  --destructive-foreground: oklch(0.974 0.011 84.6);
+  --border: oklch(0.888 0.03 85.6);
+  --input: oklch(0.82 0.035 85.6);
+  --ring: oklch(0.382 0.061 163.9);
+  /* Brand accent: muted gold and warm brown */
+  --gold: oklch(0.627 0.097 76.9);
+  --brown: oklch(0.475 0.072 60.1);
+  /* Status tints */
+  --success: oklch(0.937 0.023 137.2);
+  --success-foreground: oklch(0.382 0.061 163.9);
+  --warning: oklch(0.931 0.043 86.6);
+  --warning-foreground: oklch(0.475 0.072 60.1);
+  --danger: oklch(0.916 0.029 36.2);
+  --danger-foreground: oklch(0.495 0.142 30.8);
+  /* Book cover placeholders */
+  --cover-foreground: oklch(0.974 0.011 84.6);
+  --cover-1: oklch(0.525 0.03 162.4);
+  --cover-2: oklch(0.501 0.047 50.8);
+  --cover-3: oklch(0.476 0.043 261.1);
+  --cover-4: oklch(0.557 0.077 82);
+  --cover-5: oklch(0.458 0.055 345.7);
+  --cover-6: oklch(0.496 0.049 195.7);
+  --cover-7: oklch(0.519 0.071 38.5);
+  --cover-8: oklch(0.489 0.061 123.6);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(0.994 0.007 88.6);
+  --sidebar-foreground: oklch(0.285 0.006 91.6);
+  --sidebar-primary: oklch(0.382 0.061 163.9);
+  --sidebar-primary-foreground: oklch(0.974 0.011 84.6);
+  --sidebar-accent: oklch(0.938 0.021 85.9);
+  --sidebar-accent-foreground: oklch(0.285 0.006 91.6);
+  --sidebar-border: oklch(0.888 0.03 85.6);
+  --sidebar-ring: oklch(0.382 0.061 163.9);
 }
 
 .dark {
@@ -152,5 +184,12 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
   }
 }
